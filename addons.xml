@@ -1,36 +1,31 @@
-<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="plugin.program.loiolink" version="0.4.1"
-       name="loiolink" provider-name="RubénSDFA1laberot">
+  <addon id="plugin.program.loiolink" version="0.4.1" name="loiolink" provider-name="RubénSDFA1laberot">
     <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.requests"/>
-        <import addon="script.module.resolveurl" optional="true"/>
-        <import addon="script.module.youtube.dl" optional="true"/>
+      <import addon="xbmc.python" version="3.0.0" />
+      <import addon="script.module.requests" />
+      <import addon="script.module.resolveurl" optional="true" />
+      <import addon="script.module.youtube.dl" optional="true" />
     </requires>
-
     <extension point="xbmc.python.pluginsource" library="default.py">
-        <provides>executable</provides>
+      <provides>executable</provides>
     </extension>
-
-    <extension point="xbmc.service" library="service.py" start="login"/>
-
+    <extension point="xbmc.service" library="service.py" start="login" />
     <extension point="kodi.context.item">
-        <menu id="kodi.core.main">
-            <item library="context.py">
-                <label>30000</label>
-                <visible>[String.Contains(ListItem.Label,buscar) | String.Contains(ListItem.Label,búsqueda) | String.Contains(ListItem.Label,busqueda) | String.Contains(ListItem.Label,search) | String.Contains(ListItem.Label,find) | String.Contains(ListItem.Label,query) | String.Contains(ListItem.Label,encontrar)]</visible>
-            </item>
-            <item library="context_copy.py">
-                <label>30010</label>
-                <visible>[!String.IsEmpty(ListItem.Label) + String.IsEmpty(Window(Home).Property(loiolink.context_copy.disabled))]</visible>
-            </item>
-        </menu>
+      <menu id="kodi.core.main">
+        <item library="context.py">
+          <label>30000</label>
+          <visible>[String.Contains(ListItem.Label,buscar) | String.Contains(ListItem.Label,búsqueda) | String.Contains(ListItem.Label,busqueda) | String.Contains(ListItem.Label,search) | String.Contains(ListItem.Label,find) | String.Contains(ListItem.Label,query) | String.Contains(ListItem.Label,encontrar)]</visible>
+        </item>
+        <item library="context_copy.py">
+          <label>30010</label>
+          <visible>[!String.IsEmpty(ListItem.Label) + String.IsEmpty(Window(Home).Property(loiolink.context_copy.disabled))]</visible>
+        </item>
+      </menu>
     </extension>
-
     <extension point="xbmc.addon.metadata">
-        <summary lang="es_ES">Centro de control web y navaja suiza para tu Kodi. Un sistema privado y local que funciona sin instalar aplicaciones ni registrarse. Pensado para que Kodi sea más fácil y cómodo que nunca.</summary>
-        <description lang="es_ES">Características principales:
+      <summary lang="es_ES">Centro de control web y navaja suiza para tu Kodi. Un sistema privado y local que funciona sin instalar aplicaciones ni registrarse. Pensado para que Kodi sea más fácil y cómodo que nunca.</summary>
+      <description lang="es_ES">Características principales:
 • Mando a distancia: Controla lo que estás viendo, navega por los menús o consulta y gestiona tus addons desde la web.
 • Toda tu colección: Navega por tus películas, series y música desde el navegador y reprodúcelas en la TV.
 • Streaming de Kodi al móvil: Envía el vídeo desde el televisor para ver tus películas y series directamente en la pantalla de tu móvil, tablet o PC.
@@ -46,13 +41,13 @@
 • Copia de seguridad: Guarda o restaura tus addons, favoritos y fuentes.
 
 ¡Y mucho más! Pruébalo y descubre todo lo que puede hacer.</description>
-        <platform>all</platform>
-        <license>GPL-2.0-or-later</license>
-        <website>https://loiolo.io</website>
-        <assets>
-            <icon>icon.jpg</icon>
-        </assets>
-        <news>
+      <platform>all</platform>
+      <license>GPL-2.0-or-later</license>
+      <website>https://loiolo.io</website>
+      <assets>
+        <icon>icon.jpg</icon>
+      </assets>
+      <news>
 v0.4.1:
 - El certificado HTTPS ya no se pierde al cambiar de red; si falla la regeneración se conserva el anterior.
 - El QR y los enlaces ya no anuncian https cuando el servidor está escuchando en http.
@@ -101,33 +96,42 @@ v0.3.1:
 - Corrección de la inyección de texto en buscadores de Kodi.
         </news>
     </extension>
-</addon>
-
-<addon id="repository.loiolink" name="loiolink Repository" version="1.0.0" provider-name="RubénSDFA1laberot">
-  <extension point="xbmc.addon.repository" name="loiolink Repository">
-    <dir>
-      <info compressed="false">https://loiolo.io/addons.xml</info>
-      <checksum>https://loiolo.io/addons.xml.md5</checksum>
-      <datadir zip="true">https://loiolo.io/</datadir>
-    </dir>
-    <dir>
-      <info compressed="false">https://loioloio.github.io/flowfav/addons.xml</info>
-      <checksum>https://loioloio.github.io/flowfav/addons.xml.md5</checksum>
-      <datadir zip="true">https://loioloio.github.io/flowfav/</datadir>
-    </dir>
-    <dir>
-      <info compressed="false">https://loioloio.github.io/loiolog/addons.xml</info>
-      <checksum>https://loioloio.github.io/loiolog/addons.xml.md5</checksum>
-      <datadir zip="true">https://loioloio.github.io/loiolog/</datadir>
-    </dir>
-  </extension>
-  <extension point="xbmc.addon.metadata">
-    <summary lang="es_ES">Repositorio oficial de loiolink</summary>
-    <description lang="es_ES">Repositorio oficial para instalar y actualizar el addon loiolink.</description>
-    <platform>all</platform>
-    <assets>
-      <icon>icon.jpg</icon>
-    </assets>
-  </extension>
-</addon>
+  </addon>
+  <addon id="repository.loiolink" version="1.0.0" name="loiolink Repository" provider-name="RubénSDFA1laberot">
+    <extension point="xbmc.addon.repository" name="loiolink Repository">
+      <dir>
+        <info compressed="false">https://espatv.github.io/loiolink/addons.xml</info>
+        <checksum>https://espatv.github.io/loiolink/addons.xml.md5</checksum>
+        <datadir zip="true">https://espatv.github.io/loiolink/</datadir>
+      </dir>
+      <dir>
+        <info compressed="false">https://loioloio.github.io/flowfav/addons.xml</info>
+        <checksum>https://loioloio.github.io/flowfav/addons.xml.md5</checksum>
+        <datadir zip="true">https://loioloio.github.io/flowfav/</datadir>
+      </dir>
+      <dir>
+        <info compressed="false">https://loioloio.github.io/loiolog/addons.xml</info>
+        <checksum>https://loioloio.github.io/loiolog/addons.xml.md5</checksum>
+        <datadir zip="true">https://loioloio.github.io/loiolog/</datadir>
+      </dir>
+      <dir>
+        <info compressed="false">https://espatv.github.io/topzilla/addons.xml</info>
+        <checksum>https://espatv.github.io/topzilla/addons.xml.md5</checksum>
+        <datadir zip="true">https://espatv.github.io/topzilla/</datadir>
+      </dir>
+      <dir>
+        <info compressed="false">https://espakodi.github.io/espatv/addons.xml</info>
+        <checksum>https://espakodi.github.io/espatv/addons.xml.md5</checksum>
+        <datadir zip="true">https://espakodi.github.io/espatv/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="es_ES">Repositorio oficial de loiolink</summary>
+      <description lang="es_ES">Repositorio oficial para instalar y actualizar el addon loiolink.</description>
+      <platform>all</platform>
+      <assets>
+        <icon>icon.jpg</icon>
+      </assets>
+    </extension>
+  </addon>
 </addons>
